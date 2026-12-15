@@ -1,4 +1,17 @@
 [Configuration]
 Encoding=UTF-8
-FontName=WenQuanYi Micro Hei Mono 12
-MiscDefaultGeometry=100x30
+FontName=WenQuanYi Micro Hei Mono 13
+MiscDefaultGeometry=96x28
+MiscAlwaysShowTabs=FALSE
+MiscMenubarDefault=FALSE
+MiscToolbarDefault=FALSE
+MiscBordersDefault=TRUE
+MiscCursorBlinks=TRUE
+MiscBell=FALSE
+ScrollingBar=TERMINAL_SCROLLBAR_NONE
+ColorForeground=#f2f2f7
+ColorBackground=#1c1c1e
+ColorCursor=#f2f2f7
+ColorCursorUseDefault=FALSE
+ColorBoldIsBright=FALSE
+ColorPalette=#1c1c1e;#ff5f57;#32d74b;#ffd60a;#0a84ff;#bf5af2;#64d2ff;#f2f2f7;#636366;#ff5f57;#32d74b;#ffd60a;#0a84ff;#bf5af2;#64d2ff;#ffffff

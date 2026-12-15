@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Desktop
+Comment=Wallpaper only; desktop menu is disabled in xfce4-desktop.xml
+Exec=xfdesktop
+OnlyShowIn=XFCE;
+X-XFCE-Autostart-Phase=Windowing

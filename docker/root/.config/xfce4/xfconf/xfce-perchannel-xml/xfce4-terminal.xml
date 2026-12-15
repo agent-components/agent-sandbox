@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<channel name="xfce4-terminal" version="1.0">
+  <property name="encoding" type="string" value="UTF-8"/>
+  <property name="font-name" type="string" value="WenQuanYi Micro Hei Mono 13"/>
+  <property name="misc-default-geometry" type="string" value="96x28"/>
+  <property name="misc-always-show-tabs" type="bool" value="false"/>
+  <property name="misc-menubar-default" type="bool" value="false"/>
+  <property name="misc-toolbar-default" type="bool" value="false"/>
+  <property name="misc-borders-default" type="bool" value="true"/>
+  <property name="misc-cursor-blinks" type="bool" value="true"/>
+  <property name="misc-bell" type="bool" value="false"/>
+  <property name="scrolling-bar" type="string" value="TERMINAL_SCROLLBAR_NONE"/>
+  <property name="color-foreground" type="string" value="#f2f2f7"/>
+  <property name="color-background" type="string" value="#1c1c1e"/>
+  <property name="color-cursor" type="string" value="#f2f2f7"/>
+  <property name="color-cursor-use-default" type="bool" value="false"/>
+  <property name="color-bold-is-bright" type="bool" value="false"/>
+  <property name="color-palette" type="string" value="#1c1c1e;#ff5f57;#32d74b;#ffd60a;#0a84ff;#bf5af2;#64d2ff;#f2f2f7;#636366;#ff5f57;#32d74b;#ffd60a;#0a84ff;#bf5af2;#64d2ff;#ffffff"/>
+</channel>

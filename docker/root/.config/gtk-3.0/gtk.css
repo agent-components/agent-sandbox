@@ -1,50 +1,60 @@
-/* Bottom dock: rounded capsule + light translucent “glass”.
-   GTK3 has no backdrop-filter; alpha + compositor is the closest look.
-   Applied via ~/.config/gtk-3.0/gtk.css; reload with: xfce4-panel -r */
+/* macOS-style Dock. The panel window stays on the screen edge so a click
+   cannot snap it. The capsule is painted on the panel window itself. */
 
 #XfcePanelWindow {
-  border-radius: 28px;
-  background-color: rgba(255, 255, 255, 0.52);
-  border: 1px solid rgba(255, 255, 255, 0.70);
-  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.14);
+  border-radius: 18px;
+  background-color: rgba(48, 48, 52, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 #XfcePanelWindow .background,
 .xfce4-panel.horizontal,
 .xfce4-panel.horizontal .background {
-  border-radius: 28px;
-  background-color: rgba(255, 255, 255, 0.52);
+  border-radius: 18px;
+  background-color: rgba(48, 48, 52, 0.72);
   border-style: none;
   box-shadow: none;
 }
 
-/* Keep wrapper transparent so only the outer capsule paints */
 #XfcePanelWindowWrapper {
   background-color: transparent;
   border-style: none;
 }
 
-/* Spacing between the three launchers + inset from capsule edges */
-.xfce4-panel #launcher-button {
-  margin: 6px 10px;
-  padding: 2px;
+.xfce4-panel #launcher-button,
+.xfce4-panel #launcher-button:hover,
+.xfce4-panel #launcher-button:active,
+.xfce4-panel #launcher-button:checked {
+  margin: 4px 6px;
+  padding: 1px;
   min-width: 0;
   min-height: 0;
   border: none;
-  border-radius: 14px;
+  border-radius: 10px;
+  background-image: none;
   background-color: transparent;
   box-shadow: none;
   outline: none;
 }
 
 .xfce4-panel #launcher-button:hover,
-.xfce4-panel #launcher-button:active,
-.xfce4-panel #launcher-button:checked {
-  background-color: rgba(255, 255, 255, 0.38);
-  box-shadow: none;
-  border: none;
+.xfce4-panel #launcher-button:active {
+  background-color: rgba(255, 255, 255, 0.16);
 }
 
 .xfce4-panel #launcher-button image {
   padding: 0;
+}
+
+/* Thunar: collapse the root-account banner. It has no preference. */
+.thunar infobar,
+.thunar infobar * {
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  font-size: 0;
+  opacity: 0;
 }

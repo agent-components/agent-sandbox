@@ -26,7 +26,7 @@ main() {
     echo "Starting agent sandbox..."
     mkdir -p "$HOME/.vnc" "$HOME/.config" \
         "$LOG_DIR/chrome-cdp" "$LOG_DIR/cdp-view" "$LOG_DIR/novnc" "$LOG_DIR/panel" \
-        "$LOG_DIR/agent-gateway" "$LOG_DIR/ssh"
+        "$LOG_DIR/ssh"
 
     if [ -z "${NOVNC_TOKEN:-}" ]; then
         echo "NOVNC_TOKEN is required" >&2
@@ -39,9 +39,6 @@ main() {
 
     echo "Starting sshd..."
     sh /tmp/install-ssh.sh start
-
-    echo "Starting agent-gateway..."
-    sh /tmp/install-agent-gateway.sh start
 
     "$HOME/.local/bin/start_vnc.sh"
 
@@ -64,7 +61,6 @@ main() {
     fi
 
     echo "Public desktop: port 6080"
-    echo "agent-gateway: port ${PORT:-6090}"
     echo "SSH: port ${SSH_PORT:-22} (user root)"
 
     while true; do

@@ -102,9 +102,13 @@
     <script type="module" crossorigin="anonymous">
       import RFB from "./core/rfb.js";
 
-      // X11 keysyms used when synthesizing Ctrl+V for Mac Command+V.
+      // X11 keysyms used when synthesizing Ctrl chords for Mac Command chords.
       const XK_Control_L = 0xffe3;
       const XK_v = 0x0076;
+      const XK_c = 0x0063;
+      const XK_a = 0x0061;
+      const XK_x = 0x0078;
+      const XK_z = 0x007a;
 
       let rfb;
       let clipSyncing = false;
@@ -309,15 +313,27 @@
       }
 
       // Linux remote pastes on Ctrl+V; Mac Command+V must be translated.
-      function sendRemoteCtrlV() {
+      function sendRemoteCtrl(keysym, code) {
         if (!rfb) {
           return;
         }
         rfb.sendKey(XK_Control_L, "ControlLeft", true);
-        rfb.sendKey(XK_v, "KeyV", true);
-        rfb.sendKey(XK_v, "KeyV", false);
+        rfb.sendKey(keysym, code, true);
+        rfb.sendKey(keysym, code, false);
         rfb.sendKey(XK_Control_L, "ControlLeft", false);
       }
+
+      function sendRemoteCtrlV() {
+        sendRemoteCtrl(XK_v, "KeyV");
+      }
+
+      // Command+letter on a Mac otherwise arrives as a bare letter.
+      const MAC_COMMAND_CHORDS = {
+        KeyC: XK_c,
+        KeyA: XK_a,
+        KeyX: XK_x,
+        KeyZ: XK_z,
+      };
 
       const host = readQueryVariable("host", window.location.hostname);
       let port = readQueryVariable("port", window.location.port);
@@ -354,6 +370,8 @@
       const pasteSink = document.getElementById("paste-sink");
       let pasteSeen = false;
       let swallowPasteKeyup = false;
+      // Chrome on macOS emits a letter keydown while the trackpad is scrolling.
+      let lastWheelAt = 0;
 
       function focusDesktop() {
         const screen = document.getElementById("screen");
@@ -371,9 +389,41 @@
         return e.key === "v" || e.key === "V" || e.code === "KeyV";
       }
 
+      function macCommandLetter(e) {
+        if (e.repeat || !e.metaKey || e.ctrlKey || e.altKey) {
+          return null;
+        }
+        return MAC_COMMAND_CHORDS[e.code] ? e.code : null;
+      }
+
+      window.addEventListener(
+        "wheel",
+        () => {
+          lastWheelAt = performance.now();
+        },
+        true
+      );
+
       window.addEventListener(
         "keydown",
         (e) => {
+          if (
+            performance.now() - lastWheelAt < 200 &&
+            e.key &&
+            e.key.length === 1
+          ) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          const commandCode = macCommandLetter(e);
+          if (commandCode && e.target !== pasteSink) {
+            e.preventDefault();
+            e.stopPropagation();
+            swallowPasteKeyup = true;
+            sendRemoteCtrl(MAC_COMMAND_CHORDS[commandCode], commandCode);
+            return;
+          }
           if (!isPasteChord(e) || e.target === pasteSink) {
             return;
           }
@@ -402,7 +452,12 @@
           if (!swallowPasteKeyup) {
             return;
           }
-          if (e.key !== "v" && e.key !== "V" && e.code !== "KeyV") {
+          if (
+            e.key !== "v" &&
+            e.key !== "V" &&
+            e.code !== "KeyV" &&
+            !MAC_COMMAND_CHORDS[e.code]
+          ) {
             return;
           }
           swallowPasteKeyup = false;

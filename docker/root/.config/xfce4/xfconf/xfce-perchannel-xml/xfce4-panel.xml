@@ -2,13 +2,12 @@
 
 <!-- Bottom dock only (no top Applications/clock/user bar).
      Three launchers only: chrome-cdp, xfce4-terminal, workspace files.
-     Narrow (length 1% + length-adjust). Seed ships p=12;x=960;y=0 (1920 mid);
-     entrypoint rewrites x=W/2 from SANDBOX_DISPLAY_WIDTH (or xdpyinfo) at seed.
+     Narrow (length 1% + length-adjust). Seed ships p=12;x=960;y=0 (1920 mid).
      enable-struts=false: do not reserve bottom workarea (full _NET_WORKAREA).
      Stacking: panel-keep-below.sh demotes DOCK + sets BELOW so maximize /
      fullscreen paint over the dock (struts alone are not enough).
-     Light translucent background (style=color + rgba); capsule shape /
-     icon gaps come from gtk-3.0/gtk.css. -->
+     The window stays on the screen edge so a click cannot snap the dock.
+     Capsule fill comes from gtk.css. -->
 <channel name="xfce4-panel" version="1.0">
   <property name="configver" type="int" value="2"/>
   <property name="panels" type="array">
@@ -20,14 +19,14 @@
       <property name="length" type="uint" value="1"/>
       <property name="length-adjust" type="bool" value="true"/>
       <property name="position-locked" type="bool" value="true"/>
-      <property name="size" type="uint" value="64"/>
-      <property name="icon-size" type="uint" value="48"/>
+      <property name="size" type="uint" value="56"/>
+      <property name="icon-size" type="uint" value="34"/>
       <property name="background-style" type="uint" value="1"/>
       <property name="background-rgba" type="array">
-        <value type="double" value="1"/>
-        <value type="double" value="1"/>
-        <value type="double" value="1"/>
-        <value type="double" value="0.52"/>
+        <value type="double" value="0.188"/>
+        <value type="double" value="0.188"/>
+        <value type="double" value="0.204"/>
+        <value type="double" value="0.72"/>
       </property>
       <property name="enable-struts" type="bool" value="false"/>
       <property name="plugin-ids" type="array">
